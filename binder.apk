@@ -1,0 +1,27 @@
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+
+public class MainActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        
+        // Создаём элементы вручную
+        TextView text = new TextView(this);
+        text.setText("Привет!");
+        text.setTextSize(24);
+        
+        Button button = new Button(this);
+        button.setText("Нажми");
+        
+        // Обработчик
+        button.setOnClickListener(v -> {
+            text.setText("Кнопка нажата");
+        });
+        
+        // Показываем
+        setContentView(button);
+    }
+}
